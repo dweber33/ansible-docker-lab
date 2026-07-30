@@ -1,0 +1,30 @@
+services:
+  ansible-control:
+    build:
+      context: .
+      dockerfile: Dockerfile.ansible
+    container_name: ansible_control_container
+    volumes:
+      - ./playbooks:/ansible/playbooks
+      - ./inventory:/ansible/inventory
+    networks:
+      - ansible_network
+
+  client1:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: client1_container
+    networks:
+      - ansible_network
+  client2:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: client2_container
+    networks:
+      - ansible_network
+
+networks:
+  ansible_network:
+    driver: bridge

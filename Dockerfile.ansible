@@ -1,0 +1,10 @@
+FROM ubuntu:22.04
+
+# Install Ansible and SSH client
+RUN apt-get update && apt-get install -y ansible openssh-client iputils-ping sshpass curl
+
+# Set up a working directory for Ansible playbooks
+WORKDIR /ansible
+
+# Keep the container running in the background
+CMD ["tail", "-f", "/dev/null"]

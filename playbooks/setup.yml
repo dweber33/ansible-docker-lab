@@ -1,0 +1,15 @@
+---
+- name: Configure Client Servers
+  hosts: clients
+  become: yes # Run as root
+
+  tasks:
+    - name: Ensure Nginx is installed
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+    - name: Ensure python3-pip is installed
+      apt:
+        name: python3-pip
+        state: present

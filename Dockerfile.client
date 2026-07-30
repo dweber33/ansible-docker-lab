@@ -1,0 +1,16 @@
+FROM ubuntu:22.04
+
+#Install SSH and Python (Python is required for Ansible module to execute)
+RUN apt-get update && apt-get install -y openssh-server python3 && mkdir /var/run/sshd
+
+# Set root password to "password" for SSH login
+RUN echo 'root:password' | chpasswd
+
+# Allow root login via SSH
+RUN sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config
+
+# Expose SSH port
+EXPOSE 22
+
+# Start the SSH Daemon
+CMD ["/usr/sbin/sshd", "-D"]
